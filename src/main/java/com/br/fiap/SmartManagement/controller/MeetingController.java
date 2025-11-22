@@ -19,13 +19,15 @@ public class MeetingController {
         this.meetingService = meetingService;
     }
 
-    // CREATE
     @PostMapping
-    public ResponseEntity<?> create(@RequestBody MeetingRequestDTO dto) {
+    public ResponseEntity<MeetingResponseDTO> create(@RequestBody MeetingRequestDTO dto) {
         System.out.println("DTO RECEBIDO = " + dto);
-        return ResponseEntity.ok().build();
-    }
 
+        // SALVAR NO BANCO usando o service
+        MeetingResponseDTO response = meetingService.create(dto);
+
+        return ResponseEntity.status(HttpStatus.CREATED).body(response);
+    }
 
     // READ (find by id)
     @GetMapping("/{id}")

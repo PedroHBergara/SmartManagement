@@ -14,9 +14,20 @@ public class MeetingResponseDTO {
     private String googleEventId;
     private LocalDateTime createdAt;
 
-    public MeetingResponseDTO(Long meetingId, Long organizerId, String title, String description, LocalDateTime startTime, LocalDateTime endTime, String inviteeEmails, String googleEventId, LocalDateTime createdAt) {
+    public MeetingResponseDTO(Long meetingId, Long organizerId, String title,
+                              String description, LocalDateTime startTime,
+                              LocalDateTime endTime, String inviteeEmails,
+                              String googleEventId, LocalDateTime createdAt) {
+        this.meetingId = meetingId;
+        this.organizerId = organizerId;
+        this.title = title;
+        this.description = description;
+        this.startTime = startTime;
+        this.endTime = endTime;
+        this.inviteeEmails = inviteeEmails;
+        this.googleEventId = googleEventId;
+        this.createdAt = createdAt;
     }
-
     // Getters e Setters
     public Long getMeetingId() { return meetingId; }
     public void setMeetingId(Long meetingId) { this.meetingId = meetingId; }
